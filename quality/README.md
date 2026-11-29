@@ -1,15 +1,9 @@
-# Delivery quality
+# Art delivery checks
 
-Public GitHub Actions run the collector tests, guard tests, static link/anchor checks and Playwright reader smoke tests on standard Ubuntu runners. No model inference or reader submission is sent. The browser blocks external requests and checks opt-in history, deletion, source filters, Qwen URL prefill, coverage search and Hindi 320px layouts.
+The required source quality runner executes application tests, collector tests, delivery guard tests, a production build and responsive browser smoke. `quality/smoke.mjs` exercises the local application, including private report deletion and correction receipts; it does not call a model or send email.
 
-`npm ci --prefix quality --ignore-scripts`
+`quality/static-smoke.mjs` exercises the public reader: search, saved stories, comparison, corpus questions, collection updates and disabled private-service forms. The public workflow runs this script against its Pages-style subpath. Browser installation on CI uses the locked Playwright package.
 
-`npm test --prefix quality`
+`quality/check-site.mjs` validates internal links, anchors, scripts, stylesheets and image references. `quality/hygiene.mjs` rejects credentials, private data and unlicensed reference fonts. Deployment guards reject missing, duplicate, expired or wrong-run artifacts, failed deployment status and timeout.
 
-`node quality/check-site.mjs .`
-
-`QA_BASE_URL=http://127.0.0.1:3121/unfiltered-art/ node quality/smoke.mjs`
-
-On a fresh runner install Chromium with `quality/node_modules/.bin/playwright install --with-deps chromium`. Public workflow artifacts exclude this directory from the website.
-
-Pages deployment uses GitHub's documented REST API after the same collector, hygiene, link and browser checks. It requires exactly one non-expired non-empty artifact from the current run, obtains a masked Actions OIDC token and polls until built. Duplicate artifacts, failed status and timeout fail the job; timeout also cancels deployment. This avoids the official Pages action's job-scoped artifact lookup returning zero while GitHub's REST listing confirms one. No quality or publication gate is skipped.
+Active public workflow templates live in `docs/public-workflows/` in the private source and `.github/workflows/` in public delivery. No legacy workflow template in this folder is active.
