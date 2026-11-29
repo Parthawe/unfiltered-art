@@ -1,3 +1,4 @@
+import{checkReaderRecovery}from'./reader-recovery-journey.mjs';
 import{checkArtworkViewer}from'./artwork-viewer-journey.mjs';
 import assert from'node:assert/strict';import{chromium}from'playwright';import{mkdir}from'node:fs/promises';
 const base=process.env.QA_BASE_URL;if(!base)throw Error('QA_BASE_URL required');const target=new URL(base.endsWith('/')?base:base+'/');const url=p=>new URL(p,target).href;
@@ -19,6 +20,6 @@ try{
  for(const path of['en/privacy/','en/terms/','en/preferences/','en/coverage-gaps/']){await page.goto(url(path));assert.equal(await page.locator('h1').count(),1)}
  await page.goto(url('en/'));await page.locator('.publication-menu summary').click();assert.ok(await page.locator('.publication-menu nav').isVisible());await page.locator('.publication-menu summary').click();
  await mkdir('.data/qa',{recursive:true});await page.setViewportSize({width:1440,height:1100});await page.goto(url('en/'));await settleImages();await page.screenshot({path:'.data/qa/front-desktop.png',fullPage:true});await page.screenshot({path:'.data/qa/front-desktop-top.png'});await page.locator('.material-section').screenshot({path:'.data/qa/material-desktop.png'});await page.locator('.sculpture-feature').screenshot({path:'.data/qa/sculpture-desktop.png'});await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.setViewportSize({width:390,height:844});await settleImages();await page.screenshot({path:'.data/qa/front-mobile.png',fullPage:true});await page.screenshot({path:'.data/qa/front-mobile-top.png'});await page.goto(url('en/stories/anna-atkins-blueprints/'));await page.screenshot({path:'.data/qa/feature-mobile.png',fullPage:true});await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:'.data/qa/feature-desktop.png',fullPage:true});await page.setViewportSize({width:390,height:844});await page.goto(url('en/stories/kanal-brussels-opening/'));await page.screenshot({path:'.data/qa/article-mobile.png',fullPage:true});
- await checkArtworkViewer(page,url,{screenshots:true});
+ await checkArtworkViewer(page,url,{screenshots:true});await checkReaderRecovery(page,url);
  assert.deepEqual(errors,[],'browser runtime errors');console.log('Browser smoke passed: four responsive widths, art reading/source journeys, search, saved reading, comparison, grounded chat, private report deletion, corrections and policy states. No model or mail calls.');
 }finally{await context.close();await browser.close()}

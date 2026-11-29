@@ -1,3 +1,4 @@
+import{checkReaderRecovery}from'./reader-recovery-journey.mjs';
 import{checkArtworkViewer}from'./artwork-viewer-journey.mjs';
 import assert from'node:assert/strict';import{chromium}from'playwright';
 const base=process.env.QA_BASE_URL;if(!base)throw Error('QA_BASE_URL required');const browser=await chromium.launch(),page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));const url=p=>new URL(p,base).href;
@@ -11,6 +12,6 @@ try{
  await page.goto(url('en/latest/'));await page.locator('.collection-updates ul').waitFor();assert.equal(await page.locator('.collection-updates li').count(),5);await page.getByRole('searchbox').fill('zzzzzz');await page.getByText('No matching stories').waitFor();assert.equal(await page.locator('.collection-updates li').count(),5);
  await page.goto(url('en/privacy/'));assert.match(await page.locator('[data-service-copy=research-questions]').innerText(),/in your browser/);assert.doesNotMatch(await page.locator('[data-service-copy=research-questions]').innerText(),/Questions are sent/);
  await page.goto(url('en/stories/hokusai-beyond-the-thumbnail/'));assert.equal(await page.locator('.article-body>h2').count(),4);await page.goto(url('en/sections/prints/'));assert.match(await page.locator('main').innerText(),/Hokusai/);
- await checkArtworkViewer(page,url);
+ await checkArtworkViewer(page,url);await checkReaderRecovery(page,url,{staticReader:true});
  assert.deepEqual(errors,[]);console.log('Static reader smoke passed: mobile layout, search, saved reading, corpus chat, comparison, collection updates and disabled private-service forms.');
 }finally{await browser.close()}
