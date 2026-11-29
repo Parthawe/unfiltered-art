@@ -1,7 +1,7 @@
 # Verification record
 
-Application commit: `23ecd5ddf22ef6358c2554d40a6feea460ed70ca`.
-Full quality receipt: 2026-11-29T06:24:40.269Z (UTC).
+Application commit: `56cce898e67a84cd0dd3afdd8dbfdeeda710e687`.
+Full quality receipt: 2026-11-29T07:03:43.236Z (UTC).
 
 The required `npm run quality` passed tracked-file hygiene, TypeScript, 46 application tests, 3 collector tests, 12 delivery guard tests, production build, responsive browser smoke and generated-file hygiene. No skipped tests were recorded. Quality scripts use the packaged Node 22.23.4 runtime; delivery workflows use Node 24. A full Node 24 application integration run remains a deployment check.
 
@@ -22,3 +22,5 @@ The content-depth follow-up passed the required quality run: two extended source
 Reader-context fixes were first reproduced against the prior app and static export. The passing regression journeys now cover guide filters across reload, full-guide navigation and browser Back; correction-target prefilling with HTTP(S) validation; invalid query recovery; duplicate-comparison warning and recovery; and browser-generated source links respecting the deployment base. The required quality run and separate static reader smoke checks passed. Existing private-service restrictions remain enforced.
 
 The authorized dual-agent AI critique identified five close-reading priorities. The fixes add contextual artwork controls, citation backreferences, browser-only saving disclosure, separate collection browsing and readable phone captions. The bounded reviewer confirmation resolved the interaction/source priorities; a loading-shell capture was corrected with article-readiness waits and the replacement image was inspected. The final quality run passed all checks and static close-reading journeys passed separately. This is AI review and deterministic/browser evidence, not human editorial approval. The 28/40 review score remains the pre-fix baseline; no post-fix score is claimed.
+
+The reading-spread redesign passed required quality and static-reader journeys. Illustrated articles pair the title/opening and subsequent prose with one complete credited artwork; desktop chapter navigation keeps the work visible, while phones use a linear sequence. The compact reading header, collapsed contents, object medium/dimensions and correction links were checked. New browser assertions verify side-by-side opening geometry and a visible artwork after the chapter scroll settles. Captures wait for decoded artwork. A fresh screenshot/source finish reviewer returned PASS with all seven composition criteria kept; the review did not cover other artwork proportions or the wider publication.
