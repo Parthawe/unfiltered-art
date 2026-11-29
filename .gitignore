@@ -1,0 +1,6 @@
+node_modules/
+quality/node_modules/
+quality/results/
+.data/
+.env*
+.dev.vars*

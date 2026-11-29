@@ -1,0 +1,32 @@
+name: Daily permitted art collection
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: art-collection
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: automation/package-lock.json
+      - run: npm ci --prefix automation --ignore-scripts
+      - run: npm test --prefix automation
+      - run: node automation/collect-art.mjs .
+      - name: Commit only permitted collection metadata
+        run: |
+          git config user.name 'Unfiltered Art collector'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add news/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh permitted art collection metadata'
+            git push
+          fi

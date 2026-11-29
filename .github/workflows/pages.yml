@@ -1,0 +1,43 @@
+name: Publish reviewed reader
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix quality --ignore-scripts
+      - run: npm test --prefix quality
+      - run: node quality/hygiene.mjs .
+      - run: node quality/check-site.mjs . /unfiltered-art
+      - name: Package only the reader
+        run: |
+          mkdir -p /tmp/art-pages
+          cp -R en _next artworks brand fonts news /tmp/art-pages/
+          cp index.html 404.html .nojekyll art-reader.js reader-corpus.json release.json /tmp/art-pages/
+          cp -R newsletter-preview /tmp/art-pages/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/art-pages
+      - name: Deploy the checked current-run artifact
+        id: deploy
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {deployPages} = await import(`${process.env.GITHUB_WORKSPACE}/quality/deploy-pages.mjs`);
+            await deployPages({github,context,core});
