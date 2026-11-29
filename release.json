@@ -1,12 +1,13 @@
 {
   "version": 1,
   "publication": "Unfiltered Art",
-  "sourceCommit": "e7bc0d6506587d4afcafbf006f71dbaf2e8b1888",
-  "createdAt": "2026-11-29T06:14:46.427Z",
+  "sourceCommit": "5364461da274669e141605196947fc447b6dfe82",
+  "createdAt": "2026-11-29T06:26:11.857Z",
   "routes": [
     "en/",
     "en/on-view/",
     "en/latest/",
+    "en/collection/",
     "en/archive/",
     "en/sources/",
     "en/method/",

@@ -8,6 +8,8 @@ This is a research-preview release. Sixteen sourced articles and thirteen cleare
 
 Artwork inspection with zoom and retained credits, search, saved stories, source comparisons and corpus questions work in the browser. Private post/article analysis, corrections and editorial forms are disabled in this static delivery until a separate application service is connected. Newsletter collection and sending are closed.
 
+Journal search covers edition articles. The separate collection register contains checked museum metadata. Saving is browser-local and does not sync across devices.
+
 ## Collection
 
 The daily-art workflow refreshes only approved CC0 collection metadata at 09:00 UTC after this release is merged to the default branch. Scheduling can be delayed. These are collection records, not newly published art news. Specialist publisher feeds remain permission-pending. A failed collection leaves the previous metadata edition intact. The collector cannot publish original editorial stories or assessments.

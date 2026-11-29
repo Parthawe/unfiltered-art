@@ -1,13 +1,13 @@
 # Verification record
 
-Application commit: `dcdfc612e88392b1e2ff5719f00680ed14b4c706`.
-Full quality receipt: 2026-11-29T06:13:42.511Z (UTC).
+Application commit: `23ecd5ddf22ef6358c2554d40a6feea460ed70ca`.
+Full quality receipt: 2026-11-29T06:24:40.269Z (UTC).
 
 The required `npm run quality` passed tracked-file hygiene, TypeScript, 46 application tests, 3 collector tests, 12 delivery guard tests, production build, responsive browser smoke and generated-file hygiene. No skipped tests were recorded. Quality scripts use the packaged Node 22.23.4 runtime; delivery workflows use Node 24. A full Node 24 application integration run remains a deployment check.
 
 Browser journeys passed at 320, 390, 768 and 1440 pixels: article and source reading, section empty state, search and reset, saved-reading add/remove, comparison selection, cited corpus questions, private post report/deletion, correction receipt, policy pages and navigation. No model calls or emails were made. Desktop and mobile screenshots were inspected; local images are retained under ignored `.data/qa/`.
 
-Static delivery was checked separately with `quality/static-smoke.mjs`: mobile layout, exhibition filters and reset, search, saved reading, corpus questions, comparison changes, collection metadata, and disabled private-service forms. `quality/check-site.mjs` passed all internal links and anchors across 52 HTML files.
+Static delivery was checked separately with `quality/static-smoke.mjs`: mobile layout, exhibition filters and reset, search, saved reading, corpus questions, comparison changes, collection metadata, and disabled private-service forms. `quality/check-site.mjs` passed all internal links and anchors across 53 HTML files.
 
 A real collection request retrieved five approved CC0 object metadata records with no failures. Collector regression tests cover rights/scope checks, duplicate and partial results, and preserving the prior edition after a total failure.
 
@@ -20,3 +20,5 @@ The artwork-viewer follow-up passed the full quality run and static-reader smoke
 The content-depth follow-up passed the required quality run: two extended source-based features, chapter links and phone contents navigation, a prints classification and the static-specific research-question privacy notice. The source JSON retains paragraph-level citations and update dates. The feature captures were inspected at desktop and phone widths. No independent two-agent critique has run for this follow-up; permission is pending.
 
 Reader-context fixes were first reproduced against the prior app and static export. The passing regression journeys now cover guide filters across reload, full-guide navigation and browser Back; correction-target prefilling with HTTP(S) validation; invalid query recovery; duplicate-comparison warning and recovery; and browser-generated source links respecting the deployment base. The required quality run and separate static reader smoke checks passed. Existing private-service restrictions remain enforced.
+
+The authorized dual-agent AI critique identified five close-reading priorities. The fixes add contextual artwork controls, citation backreferences, browser-only saving disclosure, separate collection browsing and readable phone captions. The bounded reviewer confirmation resolved the interaction/source priorities; a loading-shell capture was corrected with article-readiness waits and the replacement image was inspected. The final quality run passed all checks and static close-reading journeys passed separately. This is AI review and deterministic/browser evidence, not human editorial approval. The 28/40 review score remains the pre-fix baseline; no post-fix score is claimed.

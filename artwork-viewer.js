@@ -17,11 +17,11 @@
   dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
  }
  document.addEventListener('click',event=>{
-  const link=event.target instanceof Element?event.target.closest('a.artwork-link'):null;
+  const link=event.target instanceof Element?event.target.closest('a.artwork-link,a[data-artwork-open]'):null;
   if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  const original=link.querySelector('img');if(!original)return;
+  const figure=link.closest('figure')||Array.from(document.querySelectorAll('figure[data-artwork-id]')).find(node=>node.dataset.artworkId===link.dataset.artworkRef);const original=figure?.querySelector('img');if(!original)return;
   event.preventDefault();if(!dialog)create();opener=link;
-  caption.replaceChildren();const credit=link.closest('figure')?.querySelector('figcaption');if(credit)caption.append(credit.cloneNode(true));
+  caption.replaceChildren();const credit=figure.querySelector('figcaption');if(credit){const copy=credit.cloneNode(true);copy.querySelectorAll('.caption-inspect').forEach(node=>node.remove());caption.append(copy);}
   const full=make('a','Open image file');full.href=link.href;full.target='_blank';full.rel='noopener';caption.append(full);
   setZoom(false);zoom.disabled=true;status.textContent='Loading image…';status.hidden=false;image.alt=original.alt;image.src=link.href;
   previousOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';dialog.showModal();
