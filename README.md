@@ -2,7 +2,7 @@
 
 Public reader delivery for a global English-language visual arts publication. The application source is private at https://github.com/Parthawe/unfiltered-art-app.
 
-This is a research-preview release. Six sourced introductions and five cleared artwork reproductions are labelled as editorial drafts. The examined collection records come from The Metropolitan Museum of Art, not a representative sample of art reporting. Credits, source records and rights evidence are available in the reader.
+This is a research-preview release. Sixteen sourced articles and thirteen cleared artwork reproductions are labelled as editorial drafts. The preview spans painting, sculpture, photography, textiles, ceramics, design, architecture and digital art, with five institution-sourced exhibition listings. Automatic collection updates remain limited to approved Met metadata. Credits, source records and rights evidence are available in the reader.
 
 ## Reader behavior
 
