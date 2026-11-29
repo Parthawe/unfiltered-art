@@ -19,3 +19,5 @@ The daily-art workflow refreshes only approved CC0 collection metadata at 09:00 
 Run `npm ci --prefix quality`, `npm test --prefix quality`, and `node quality/check-site.mjs . /unfiltered-art`. The reader-checks workflow also runs static browser journeys. The Pages workflow is manual and main-only; it packages only reader HTML, CSS, licensed fonts, cleared artwork, public metadata and the browser controller. It does not deploy private source or APIs.
 
 No production deployment is implied by this branch. Editorial approval, final operator policies, source permissions, private backend provisioning and post-deployment checks remain launch dependencies. Preserve existing news history when preparing future exports. Roll back by redeploying the prior checked reader artifact.
+
+All sections groups this edition into nine art forms and four subjects. Section pages feature a selected lead and compact additional stories. Named-maker browsing and search share exported memberships. The front-page guide shows two selections; the full guide retains all five listings.

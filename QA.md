@@ -1,13 +1,13 @@
 # Verification record
 
-Application commit: `56cce898e67a84cd0dd3afdd8dbfdeeda710e687`.
-Full quality receipt: 2026-11-29T07:03:43.236Z (UTC).
+Application commit: `45f6decbb087a664874c9d5240a9c1ea22075b55`.
+Full quality receipt: 2026-11-29T16:23:28.108Z (UTC).
 
-The required `npm run quality` passed tracked-file hygiene, TypeScript, 46 application tests, 3 collector tests, 12 delivery guard tests, production build, responsive browser smoke and generated-file hygiene. No skipped tests were recorded. Quality scripts use the packaged Node 22.23.4 runtime; delivery workflows use Node 24. A full Node 24 application integration run remains a deployment check.
+The required `npm run quality` passed tracked-file hygiene, TypeScript, 48 application tests, 3 collector tests, 12 delivery guard tests, production build, responsive browser smoke and generated-file hygiene. No skipped tests were recorded. Quality scripts use the packaged Node 22.23.4 runtime; delivery workflows use Node 24. A full Node 24 application integration run remains a deployment check.
 
 Browser journeys passed at 320, 390, 768 and 1440 pixels: article and source reading, section empty state, search and reset, saved-reading add/remove, comparison selection, cited corpus questions, private post report/deletion, correction receipt, policy pages and navigation. No model calls or emails were made. Desktop and mobile screenshots were inspected; local images are retained under ignored `.data/qa/`.
 
-Static delivery was checked separately with `quality/static-smoke.mjs`: mobile layout, exhibition filters and reset, search, saved reading, corpus questions, comparison changes, collection metadata, and disabled private-service forms. `quality/check-site.mjs` passed all internal links and anchors across 53 HTML files.
+Static delivery was checked separately with `quality/static-smoke.mjs`: mobile layout, exhibition filters and reset, search, saved reading, corpus questions, comparison changes, collection metadata, and disabled private-service forms. `quality/check-site.mjs` passed all internal links and anchors across 54 HTML files.
 
 A real collection request retrieved five approved CC0 object metadata records with no failures. Collector regression tests cover rights/scope checks, duplicate and partial results, and preserving the prior edition after a total failure.
 
@@ -24,3 +24,5 @@ Reader-context fixes were first reproduced against the prior app and static expo
 The authorized dual-agent AI critique identified five close-reading priorities. The fixes add contextual artwork controls, citation backreferences, browser-only saving disclosure, separate collection browsing and readable phone captions. The bounded reviewer confirmation resolved the interaction/source priorities; a loading-shell capture was corrected with article-readiness waits and the replacement image was inspected. The final quality run passed all checks and static close-reading journeys passed separately. This is AI review and deterministic/browser evidence, not human editorial approval. The 28/40 review score remains the pre-fix baseline; no post-fix score is claimed.
 
 The reading-spread redesign passed required quality and static-reader journeys. Illustrated articles pair the title/opening and subsequent prose with one complete credited artwork; desktop chapter navigation keeps the work visible, while phones use a linear sequence. The compact reading header, collapsed contents, object medium/dimensions and correction links were checked. New browser assertions verify side-by-side opening geometry and a visible artwork after the chapter scroll settles. Captures wait for decoded artwork. A fresh screenshot/source finish reviewer returned PASS with all seven composition criteria kept; the review did not cover other artwork proportions or the wider publication.
+
+Section-discovery work adds the complete section index, selected leads and compact secondary stories, explicit named-maker membership, distinct front-page headline selections, a two-entry compact guide and matching sculpture DOM/visual order. The layout review confirmed its five findings resolved from captures and source. Browser checks cover full-width phone credits, guide limits, directory overflow at 320/561/801/1440 pixels, section leads and shared maker search. An initial static test exposed omitted section-membership metadata; the corpus builder was corrected and a serialization regression test added. Final required quality passed at the application commit above. The pre-change and post-change markup layout detector runs returned no findings; this is not a substitute for the rendered checks.

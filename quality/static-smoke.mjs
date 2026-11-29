@@ -1,3 +1,4 @@
+import{checkSectionBrowsing}from'./section-browsing-journey.mjs';
 import{checkCloseReading}from'./close-reading-journey.mjs';
 import{checkReaderRecovery}from'./reader-recovery-journey.mjs';
 import{checkArtworkViewer}from'./artwork-viewer-journey.mjs';
@@ -13,6 +14,6 @@ try{
  await page.goto(url('en/latest/'));await page.getByRole('searchbox').fill('zzzzzz');await page.getByText('No matching stories').waitFor();assert.equal(await page.locator('.collection-updates').count(),0);await page.getByRole('link',{name:'Browse the collection register',exact:true}).click();await page.locator('.collection-updates ul').waitFor();assert.equal(await page.locator('.collection-updates li').count(),5);
  await page.goto(url('en/privacy/'));assert.match(await page.locator('[data-service-copy=research-questions]').innerText(),/in your browser/);assert.doesNotMatch(await page.locator('[data-service-copy=research-questions]').innerText(),/Questions are sent/);
  await page.goto(url('en/stories/hokusai-beyond-the-thumbnail/'));assert.equal(await page.locator('.article-body>h2').count(),4);await page.goto(url('en/sections/prints/'));assert.match(await page.locator('main').innerText(),/Hokusai/);
- await checkArtworkViewer(page,url);await checkReaderRecovery(page,url,{staticReader:true});await checkCloseReading(page,url);
+ await checkArtworkViewer(page,url);await checkReaderRecovery(page,url,{staticReader:true});await checkCloseReading(page,url);await checkSectionBrowsing(page,url);
  assert.deepEqual(errors,[]);console.log('Static reader smoke passed: mobile layout, search, saved reading, corpus chat, comparison, collection updates and disabled private-service forms.');
 }finally{await browser.close()}
