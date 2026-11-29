@@ -1,7 +1,7 @@
 # Verification record
 
-Application commit: `71f4ce2`.
-Full quality receipt: 2026-11-29T03:10:43.399Z (UTC).
+Application commit: `b7b9cc71570881f7846d071d8eec0ea2cb63fd75`.
+Full quality receipt: 2026-11-29T05:58:37.140Z (UTC).
 
 The required `npm run quality` passed tracked-file hygiene, TypeScript, 45 application tests, 3 collector tests, 12 delivery guard tests, production build, responsive browser smoke and generated-file hygiene. No skipped tests were recorded. Local runtime was Node 23.11.0; delivery workflows use Node 24. A separate Node 24 integration run remains a deployment check.
 
@@ -14,3 +14,5 @@ A real collection request retrieved five approved CC0 object metadata records wi
 Live PostgreSQL/S3/provider integration, model-backed analysis, email-client rendering and post-deployment checks are not claimed. Specialist news permissions, final policies and editorial publication approval remain pending. The public delivery is prepared as a draft release, not an approved production launch.
 
 The AI finish reviewer passed the confirmation batch: artwork rendering, photography chronology, exhibition-guide status and archive hierarchy findings were resolved. The review used desktop/mobile captures and narrow source changes; it was not a human editorial approval or an external fact-check. Static export now resolves completed streamed boundaries before stripping runtime scripts; the exported reader browser journeys passed after this correction.
+
+The artwork-viewer follow-up passed the full quality run and static-reader smoke checks. Browser journeys at 320, 390 and 1440 pixels verify keyboard opening, zoom/fit, retained CC0 credits, close/reopen, focus and reading-position restoration, plus failed-image recovery. Desktop and phone viewer captures were inspected. The direct image link remains the no-JavaScript fallback. This follow-up did not rerun the earlier AI finish review.

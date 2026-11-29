@@ -1,3 +1,4 @@
+import{checkArtworkViewer}from'./artwork-viewer-journey.mjs';
 import assert from'node:assert/strict';import{chromium}from'playwright';
 const base=process.env.QA_BASE_URL;if(!base)throw Error('QA_BASE_URL required');const browser=await chromium.launch(),page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));const url=p=>new URL(p,base).href;
 try{
@@ -8,5 +9,6 @@ try{
  await page.goto(url('en/compare/'));await page.locator('.comparison-grid select').nth(1).selectOption('open-access-is-specific');assert.match(await page.locator('.comparison-grid section').nth(1).innerText(),/Open access starts/);
  for(const path of['en/analyse/','en/article-review/','en/corrections/','en/editor/']){await page.goto(url(path));assert.match(await page.locator('main').innerText(),/no connected private analysis/);for(const b of await page.locator('.desk-form button').all())assert.equal(await b.isDisabled(),true)}
  await page.goto(url('en/latest/'));await page.locator('.collection-updates ul').waitFor();assert.equal(await page.locator('.collection-updates li').count(),5);await page.getByRole('searchbox').fill('zzzzzz');await page.getByText('No matching stories').waitFor();assert.equal(await page.locator('.collection-updates li').count(),5);
+ await checkArtworkViewer(page,url);
  assert.deepEqual(errors,[]);console.log('Static reader smoke passed: mobile layout, search, saved reading, corpus chat, comparison, collection updates and disabled private-service forms.');
 }finally{await browser.close()}

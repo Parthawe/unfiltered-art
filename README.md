@@ -6,7 +6,7 @@ This is a research-preview release. Sixteen sourced articles and thirteen cleare
 
 ## Reader behavior
 
-Search, saved stories, source comparisons and corpus questions work in the browser. Private post/article analysis, corrections and editorial forms are disabled in this static delivery until a separate application service is connected. Newsletter collection and sending are closed.
+Artwork inspection with zoom and retained credits, search, saved stories, source comparisons and corpus questions work in the browser. Private post/article analysis, corrections and editorial forms are disabled in this static delivery until a separate application service is connected. Newsletter collection and sending are closed.
 
 ## Collection
 
