@@ -1,3 +1,4 @@
+import{checkReaderResilience}from'./reader-resilience-journey.mjs';
 import{checkSectionBrowsing}from'./section-browsing-journey.mjs';
 import{checkCloseReading}from'./close-reading-journey.mjs';
 import{checkReaderRecovery}from'./reader-recovery-journey.mjs';
@@ -15,5 +16,6 @@ try{
  await page.goto(url('en/privacy/'));assert.match(await page.locator('[data-service-copy=research-questions]').innerText(),/in your browser/);assert.doesNotMatch(await page.locator('[data-service-copy=research-questions]').innerText(),/Questions are sent/);
  await page.goto(url('en/stories/hokusai-beyond-the-thumbnail/'));assert.equal(await page.locator('.article-body>h2').count(),4);await page.goto(url('en/sections/prints/'));assert.match(await page.locator('main').innerText(),/Hokusai/);
  await checkArtworkViewer(page,url);await checkReaderRecovery(page,url,{staticReader:true});await checkCloseReading(page,url);await checkSectionBrowsing(page,url);
+ await checkReaderResilience(browser,url,{staticReader:true,screenshots:process.env.QA_CAPTURE==='true'});
  assert.deepEqual(errors,[]);console.log('Static reader smoke passed: mobile layout, search, saved reading, corpus chat, comparison, collection updates and disabled private-service forms.');
 }finally{await browser.close()}
