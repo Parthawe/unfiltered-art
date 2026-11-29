@@ -1,8 +1,8 @@
 {
   "version": 1,
   "publication": "Unfiltered Art",
-  "sourceCommit": "eaa608de857b344d1d33da58ea25c124ae4e6123",
-  "createdAt": "2026-11-29T05:59:43.466Z",
+  "sourceCommit": "87d59179dfd830ac74d1d509057ae31e7a0b8407",
+  "createdAt": "2026-11-29T06:08:33.656Z",
   "routes": [
     "en/",
     "en/on-view/",
@@ -42,6 +42,7 @@
     "en/stories/reporting-an-exhibition/",
     "en/sections/artists/",
     "en/sections/painting/",
+    "en/sections/prints/",
     "en/sections/sculpture/",
     "en/sections/photography/",
     "en/sections/textiles/",

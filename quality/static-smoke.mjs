@@ -9,6 +9,8 @@ try{
  await page.goto(url('en/compare/'));await page.locator('.comparison-grid select').nth(1).selectOption('open-access-is-specific');assert.match(await page.locator('.comparison-grid section').nth(1).innerText(),/Open access starts/);
  for(const path of['en/analyse/','en/article-review/','en/corrections/','en/editor/']){await page.goto(url(path));assert.match(await page.locator('main').innerText(),/no connected private analysis/);for(const b of await page.locator('.desk-form button').all())assert.equal(await b.isDisabled(),true)}
  await page.goto(url('en/latest/'));await page.locator('.collection-updates ul').waitFor();assert.equal(await page.locator('.collection-updates li').count(),5);await page.getByRole('searchbox').fill('zzzzzz');await page.getByText('No matching stories').waitFor();assert.equal(await page.locator('.collection-updates li').count(),5);
+ await page.goto(url('en/privacy/'));assert.match(await page.locator('[data-service-copy=research-questions]').innerText(),/in your browser/);assert.doesNotMatch(await page.locator('[data-service-copy=research-questions]').innerText(),/Questions are sent/);
+ await page.goto(url('en/stories/hokusai-beyond-the-thumbnail/'));assert.equal(await page.locator('.article-body>h2').count(),4);await page.goto(url('en/sections/prints/'));assert.match(await page.locator('main').innerText(),/Hokusai/);
  await checkArtworkViewer(page,url);
  assert.deepEqual(errors,[]);console.log('Static reader smoke passed: mobile layout, search, saved reading, corpus chat, comparison, collection updates and disabled private-service forms.');
 }finally{await browser.close()}
