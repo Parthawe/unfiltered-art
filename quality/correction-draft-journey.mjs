@@ -19,5 +19,5 @@ export async function checkCorrectionDraft(browser,url,{screenshots=false}={}){
   console.log('Passed: local correction draft retains article context, downloads accurate text, clears, recovers from download failure and sends no submissions');
  }finally{await context.close()}
  const noJs=await browser.newContext({javaScriptEnabled:false}),offline=await noJs.newPage();
- try{await offline.goto(url('en/corrections/'));assert.ok(await offline.getByRole('button',{name:'Download correction draft'}).isDisabled());await offline.getByText('JavaScript is needed to prepare a correction file. You can still read the article and its sources.',{exact:true}).waitFor();console.log('Passed: correction draft stays disabled without JavaScript')}finally{await noJs.close()}
+ try{await offline.goto(url('en/corrections/'));assert.ok(await offline.locator('[data-local-correction] button').first().isDisabled());await offline.getByText('JavaScript is needed to prepare a correction file. You can still read the article and its sources.',{exact:true}).waitFor();console.log('Passed: correction draft stays disabled without JavaScript')}finally{await noJs.close()}
 }

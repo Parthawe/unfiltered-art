@@ -21,3 +21,5 @@ Run `npm ci --prefix quality`, `npm test --prefix quality`, and `node quality/ch
 No production deployment is implied by this branch. Editorial approval, final operator policies, source permissions, private backend provisioning and post-deployment checks remain launch dependencies. Preserve existing news history when preparing future exports. Roll back by redeploying the prior checked reader artifact.
 
 All sections groups this edition into nine art forms and four subjects. Section pages feature a selected lead and compact additional stories. Named-maker browsing and search share exported memberships. The front-page guide shows two selections; the full guide retains all five listings.
+
+Articles retain text, artwork, chapters and sources without JavaScript. Unavailable tools show fallback notices. Browser printing uses a linear article layout with complete artwork credits, draft status and full source URLs.
