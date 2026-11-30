@@ -16,7 +16,7 @@ export async function checkReaderRecovery(page,url,{staticReader=false,collect=f
  });
  await check('correction request retains the article URL',async()=>{
   await page.goto(url('en/stories/anna-atkins-blueprints/'));
-  await page.getByRole('link',{name:'Request a correction',exact:true}).click();
+  await page.getByRole('link',{name:staticReader?'Prepare a correction':'Request a correction',exact:true}).click();
   const input=page.locator('input[name=target]');
   await page.waitForFunction(()=>Boolean(document.querySelector('input[name=target]')?.value),{},{timeout:3000});
   const target=new URL(await input.inputValue());assert.ok(target.pathname.endsWith('/en/stories/anna-atkins-blueprints/'));
