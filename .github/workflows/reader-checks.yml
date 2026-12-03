@@ -1,0 +1,25 @@
+name: Reader delivery checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix quality --ignore-scripts
+      - run: npm test --prefix quality
+      - run: node quality/hygiene.mjs .
+      - run: node quality/check-site.mjs . /unfiltered-art
+      - run: npm exec --prefix quality -- playwright install --with-deps chromium
+      - name: Test the static reading journeys
+        run: |
+          mkdir -p /tmp/art-preview
+          ln -s "$GITHUB_WORKSPACE" /tmp/art-preview/unfiltered-art
+          python3 -m http.server 3102 --bind 127.0.0.1 --directory /tmp/art-preview &
+          QA_BASE_URL=http://127.0.0.1:3102/unfiltered-art/ node quality/static-smoke.mjs
