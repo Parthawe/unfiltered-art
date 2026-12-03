@@ -1,3 +1,4 @@
+import{checkArtLetter}from'./newsletter-journey.mjs';
 import{checkPrintAndOffline}from'./print-offline-journey.mjs';
 import{checkCorrectionDraft}from'./correction-draft-journey.mjs';
 import{checkReaderResilience}from'./reader-resilience-journey.mjs';
@@ -21,5 +22,6 @@ try{
  await checkReaderResilience(browser,url,{staticReader:true,screenshots:process.env.QA_CAPTURE==='true'});
  await checkCorrectionDraft(browser,url,{screenshots:process.env.QA_CAPTURE==='true'});
  await checkPrintAndOffline(browser,url,{staticReader:true});
+ await checkArtLetter(page,url,{staticReader:true});
  assert.deepEqual(errors,[]);console.log('Static reader smoke passed: mobile layout, search, saved reading, corpus chat, comparison, collection updates and disabled private-service forms.');
 }finally{await browser.close()}

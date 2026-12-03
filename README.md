@@ -23,3 +23,5 @@ No production deployment is implied by this branch. Editorial approval, final op
 All sections groups this edition into nine art forms and four subjects. Section pages feature a selected lead and compact additional stories. Named-maker browsing and search share exported memberships. The front-page guide shows two selections; the full guide retains all five listings.
 
 Articles retain text, artwork, chapters and sources without JavaScript. Unavailable tools show fallback notices. Browser printing uses a linear article layout with complete artwork credits, draft status and full source URLs.
+
+The Art Letter is the monthly English newsletter. Its first issue has a web edition, HTML email preview, plain-text version and linked image credits. Signup/sending remain closed while the dedicated subscriber service and verified sender are unconfigured. The public reader does not store subscriber addresses.
